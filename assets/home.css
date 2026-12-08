@@ -156,7 +156,7 @@ h2.sec { font-size: 1.5rem; font-weight: 700; font-stretch: 106%; margin: 0 0 1r
 .pf-hero h2 { margin-bottom: .9rem; }
 .pf-hero .hero-result, .vhero .lede { line-height: 1.7; margin-bottom: 1.9rem; }
 :is(.pf-hero, .vhero) .f1 { grid-template-columns: 1fr 1.25fr; gap: 2.2rem 2rem; line-height: 1.5; }
-:is(.pf-hero, .vhero) .f1-map, :is(.pf-hero, .vhero) .f1-arch { grid-column: 1 / -1; }  /* v33: the paper's architecture figure spans the full hero width */
+:is(.pf-hero, .vhero) .f1-arch { grid-column: 1 / -1; }  /* v33: the paper's architecture figure spans the full hero width */
 :is(.pf-hero, .vhero) .f1-h { margin-bottom: .8rem !important; }
 :is(.pf-hero, .vhero) .f1-tiles { gap: .5rem .9rem; }
 :is(.pf-hero, .vhero) .f1-row { margin-top: .5rem !important; }
@@ -297,11 +297,8 @@ body.pf:not(.proj) .system + .system { border-top: 1px solid #e3e7ec; padding-to
 /* v22b (Simon 2026-11-19): the contact card has a labelled CV button (it was an unlabelled document icon) */
 .side-cv { margin: .9rem 0 0; }
 @media (max-width: 900px) { .side-cv { margin-top: .5rem; } }
-/* v22b (Simon 2026-11-19, "a bit too large"): on the project page the map keeps the smaller, centred width it had under the
-   infrared photo and sensor tiles (v33: those two panels gave way to the paper's architecture figure, which spans the hero) */
+/* v34: the project page hero holds only the paper's architecture figure, at the full hero width */
 @media (min-width: 701px) {
-  .vhero .f1 { grid-template-columns: 1fr minmax(0, 330px) minmax(0, 500px) 1fr; }
-  .vhero .f1-map { grid-column: 2 / 4; }  /* 862 px at most */
   .proj .vhero:has(.f1) > .wrap { width: 100%; }  /* keep the hero as wide as the page; a narrower grid must not shrink it */
 }
 /* v22c (Simon 2026-11-19): the project page and the full story share the home page's sectioning (white panels on a light grey
