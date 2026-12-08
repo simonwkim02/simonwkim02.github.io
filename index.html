@@ -70,7 +70,18 @@
         </div>
       </div>
       <div class="f1-p f1-arch">
-        <img src="media/vpla/fig1-arch-task-v33.png" width="1964" height="856" alt="Diagram of the VPLA model, from Fig. 1 of the paper. The camera images, which show nothing in the dark, go through the SigLIP image encoder into pi0.5, a pretrained VLA model. The ToF distance grids go through a pre-trained, frozen ToF encoder into a new ToF expert. The two share attention and output the robot's actions, and the joint angles are removed from the input. Beside the diagram, four photos lit for illustration show the task: start, approach, grasp and pull out the Pringles can.">
+        <div class="f1-pair">
+          <img class="f1-svg" src="media/vpla/fig1-arch-v37.svg" width="2501" height="1368" alt="Diagram of the VPLA model, from Fig. 1 of the paper. The camera images, which show nothing in the dark, go through the SigLIP image encoder into pi0.5, a pretrained VLA model. The ToF distance grids go through a pre-trained, frozen ToF encoder into a new ToF expert. The two share attention and output the robot's actions, and the joint angles are removed from the input.">
+          <div class="f1-task">
+            <p class="f1-task-h">Task <span>Lit for illustration</span></p>
+            <div class="f1-steps">
+              <figure><img src="media/vpla/task-start-v37.jpg" width="900" height="900" alt="Start: the robot hand waits at the top of the shelf, above a Pringles can standing on the shelf floor."><figcaption>Start</figcaption></figure>
+              <figure><img src="media/vpla/task-approach-v37.jpg" width="900" height="900" alt="Approach: the hand reaches down into the shelf toward the Pringles can."><figcaption>Approach</figcaption></figure>
+              <figure><img src="media/vpla/task-grasp-v37.jpg" width="900" height="900" alt="Grasp: the fingers close around the Pringles can."><figcaption>Grasp</figcaption></figure>
+              <figure><img src="media/vpla/task-pull-out-v37.jpg" width="900" height="900" alt="Pull out: the hand lifts the Pringles can up and out of the shelf."><figcaption>Pull out</figcaption></figure>
+            </div>
+          </div>
+        </div>
         <p class="f1-note">The VPLA (vision-proximity-language-action) model adds a new expert for the ToF sensors to &pi;<sub>0.5</sub>, a pretrained vision-language-action (VLA) model.</p>
       </div>
     </figure>
