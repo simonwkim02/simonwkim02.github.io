@@ -45,7 +45,7 @@
   <a class="hero-link" href="vpla/">
     <h2 id="hero-title">Grasping in the Dark with In-Hand Proximity <span aria-hidden="true">&rarr;</span></h2>
     <p class="hero-result">In complete darkness, my policy with in-hand time-of-flight (ToF) proximity sensors grasped a hidden Pringles can at all 16 test positions. A camera-only policy, and one that simply took the same sensor readings as an extra input, grasped none.</p>
-    <figure class="f1" role="group" aria-label="The policy in complete darkness: what it senses, and where the hand came down at 16 test positions">
+    <figure class="f1" role="group" aria-label="The policy in complete darkness: the task, what it senses, and the VPLA model architecture">
       <div class="f1-p f1-ir">
         <p class="f1-h">The task: grasp a Pringles can hidden in a dark, curtained shelf</p>
         <div class="f1-photo">
@@ -69,19 +69,9 @@
           <p class="f1-row f1-nojoint">No joint angles as input</p>
         </div>
       </div>
-      <div class="f1-p f1-map">
-        <p class="f1-h">Where the hand came down, at 16 Pringles can positions not seen in training (top view)</p>
-        <p class="f1-side">&uarr; back of the shelf</p>
-        <div class="f1-plot">
-          <img src="media/vpla/hero-map.jpg" width="1400" height="679" alt="Top-view map of 16 Pringles can positions. Each orange dot, where the hand of the policy with ToF sensors came down, sits right beside its Pringles can. Every green cross, where the camera-only policy's hand came down, is in one cluster near the left wall, far from most Pringles can positions.">
-        </div>
-        <p class="f1-side">&darr; front of the shelf (curtain)</p>
-        <ul class="f1-key">
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#1d1d1f" stroke-width="2.2"/></svg>Pringles can position</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14" stroke="#1d1d1f" stroke-width="2"/></svg>Scale bar: 50 mm</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#c4620f"/></svg>VLA policy with ToF sensors: grasped at all 16</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#1f8a6e" stroke-width="3"/></svg>Camera-only VLA policy: grasped at none</li>
-        </ul>
+      <div class="f1-p f1-arch">
+        <img src="media/vpla/fig1-arch-task-v33.png" width="1964" height="856" alt="Diagram of the VPLA model, from Fig. 1 of the paper. The camera images, which show nothing in the dark, go through the SigLIP image encoder into pi0.5, a pretrained VLA model. The ToF distance grids go through a pre-trained, frozen ToF encoder into a new ToF expert. The two share attention and output the robot's actions, and the joint angles are removed from the input. Beside the diagram, four photos lit for illustration show the task: start, approach, grasp and pull out the Pringles can.">
+        <p class="f1-note">The VPLA (vision-proximity-language-action) model adds a new expert for the ToF sensors to &pi;<sub>0.5</sub>, a pretrained vision-language-action (VLA) model.</p>
       </div>
     </figure>
   </a>

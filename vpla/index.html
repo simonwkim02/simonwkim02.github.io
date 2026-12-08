@@ -23,29 +23,10 @@
     <p class="meta crumb"><a href="../">Simon Won-Jin Kim</a></p>
     <h1>Grasping in the Dark with In-Hand Proximity</h1>
     <p class="lede">In complete darkness, my policy with in-hand time-of-flight (ToF) proximity sensors grasped a hidden Pringles can at all 16 test positions. A camera-only policy, and one that simply took the same sensor readings as an extra input, grasped none.</p>
-    <figure class="f1" role="group" aria-label="The policy in complete darkness: what it senses, and where the hand came down at 16 test positions">
-      <div class="f1-p f1-ir">
-        <p class="f1-h">The task: grasp a Pringles can hidden in a dark, curtained shelf</p>
-        <div class="f1-photo">
-          <img src="../media/vpla/hero-ir.jpg" width="620" height="768" alt="Infrared side view of the robot hand closing around a Pringles can on a dark shelf.">
-          <i class="f1-lead to-bottom" style="left:45%;top:0;height:32%"></i><span class="f1-lab up" style="left:45%">Robot hand</span>
-          <i class="f1-lead to-top" style="left:55%;top:76%;bottom:0"></i><span class="f1-lab down" style="left:55%">Pringles can</span>
-        </div>
-        <p class="f1-note">Infrared camera; the policy never sees this view.</p>
-      </div>
-      <div class="f1-p f1-in">
-        <p class="f1-h">What the policy senses</p>
-        <div class="f1-tiles">
-          <p class="f1-row">ToF distance grids <span>brighter = closer</span></p>
-          <figure><img src="../media/vpla/hero-tof-index.png" width="200" height="200" alt="Index-fingertip distance grid: a bright shape where the Pringles can is."><figcaption>Index finger</figcaption></figure>
-          <figure><img src="../media/vpla/hero-tof-middle.png" width="200" height="200" alt="Middle-fingertip distance grid: a bright shape where the Pringles can is."><figcaption>Middle finger</figcaption></figure>
-          <figure><img src="../media/vpla/hero-tof-palm.png" width="200" height="200" alt="Palm distance grid: a bright shape where the Pringles can is."><figcaption>Palm</figcaption></figure>
-          <p class="f1-row">Camera images <span>nearly black</span></p>
-          <figure><img src="../media/vpla/hero-cam-scene.png" width="200" height="200" alt="Scene camera image: almost black."><figcaption>Scene</figcaption></figure>
-          <figure><img src="../media/vpla/hero-cam-wrist.png" width="200" height="200" alt="Wrist camera image: black."><figcaption>Wrist</figcaption></figure>
-          <figure><img src="../media/vpla/hero-cam-palm.png" width="200" height="200" alt="Palm camera image: black."><figcaption>Palm</figcaption></figure>
-          <p class="f1-row f1-nojoint">No joint angles as input</p>
-        </div>
+    <figure class="f1" role="group" aria-label="The VPLA model architecture, and where the hand came down at 16 test positions">
+      <div class="f1-p f1-arch">
+        <img src="../media/vpla/fig3-arch-v33.png" width="2435" height="796" alt="Diagram of the VPLA model architecture, from Fig. 3 of the paper. The camera images, which show nothing in the dark, go through SigLIP and the text prompt 'take the object out of the shelf' goes through a tokenizer into the PaliGemma vision-language model of pi0.5. The ToF distance grids go through a frozen ToF encoder into a new ToF expert, initialized at random. PaliGemma, the ToF expert and the action expert of pi0.5 share attention, and the action expert outputs the robot's actions. Marker 1 shows the joint angles removed from the input. Marker 2 shows the ToF encoder's pre-training: from a ToF grid, it estimates the Pringles can's position on the stage, and it is then copied into the model and frozen. SigLIP, PaliGemma, the ToF expert and the action expert are fine-tuned on our demonstrations.">
+        <p class="f1-note">The VPLA (vision-proximity-language-action) model adds a new ToF expert to &pi;<sub>0.5</sub>, a pretrained vision-language-action (VLA) model. Two training changes make the policy rely on the ToF input: (1) no joint angles as input, and (2) a ToF encoder pre-trained to estimate the Pringles can&rsquo;s position and then frozen.</p>
       </div>
       <div class="f1-p f1-map">
         <p class="f1-h">Where the hand came down, at 16 Pringles can positions not seen in training (top view)</p>
@@ -72,7 +53,7 @@
 <section id="built">
   <h2>The setup and the test</h2>
   <div class="built">
-    <figure style="flex-grow:0;flex-basis:760px;margin:0 auto"><div class="tagged edge"><span class="hlab up" style="left:11.1%;transform:translateX(-35%)">Index ToF</span><span class="hlab up" style="left:37.9%">Palm ToF</span><img src="../media/vpla/hand-tof-v20.jpg" width="1240" height="805" loading="lazy" alt="The robot hand seen from the palm side, with ToF sensor boards in the index and middle fingertips and in the palm; lines mark the three sensors the policy uses."><span class="hlab down" style="left:10.5%;transform:translateX(-35%)">Middle ToF</span></div><figcaption><b>Seven time-of-flight (ToF) sensors</b>; the policy reads the palm sensor and the palm-facing sensor in the index and middle fingertips.</figcaption></figure>
+    <figure style="flex-grow:0;flex-basis:760px;margin:0 auto"><div class="tagged edge"><span class="hlab up" style="left:11.1%;transform:translateX(-35%)">Index ToF</span><span class="hlab up" style="left:37.9%">Palm ToF</span><img src="../media/vpla/hand-tof-v33.jpg" width="1240" height="805" loading="lazy" alt="The robot hand seen from the palm side, with ToF sensor boards in the index and middle fingertips and in the palm; lines mark the three sensors the policy uses and the wrist camera."><span class="hlab down" style="left:10.5%;transform:translateX(-35%)">Middle ToF</span><span class="hlab down" style="left:88.4%;transform:translateX(-65%)">Wrist camera</span></div><figcaption><b>Seven time-of-flight (ToF) sensors</b>; the policy reads the palm sensor and the palm-facing sensor in the index and middle fingertips.</figcaption></figure>
   </div>
   <div class="built gantry-row">
     <figure style="flex-grow:1.333"><img src="../media/vpla/shelf-gantry-v19.jpg" width="1000" height="750" loading="lazy" alt="A two-axis stepper-motor gantry mounted under the shelf floor, with yellow magnets on its carriage."><figcaption><b>An XY gantry</b> under the shelf floor moves the Pringles can by magnet to known positions.</figcaption></figure>
