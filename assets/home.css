@@ -335,3 +335,6 @@ body.pf.proj { background: #eef1f5; --measure: none; }
 /* v22c (Simon 2026-11-19): calibration rows; each column's width follows its media's aspect ratio (--cols on the row), centred */
 @media (min-width: 701px) { .vtrio.ar { grid-template-columns: var(--cols); justify-content: center; align-items: start; } }
 @media (max-width: 700px) { .chapter .media .vtrio.ar video { max-height: 30rem; width: auto; margin: 0 auto; } }
+/* v36 (Simon 2026-12-08): the story's header has no photo; the title stays on one line and the intro beside it fills the rest */
+.proj .hero .grid { row-gap: 0; }  /* phone: the intro sits right under the title, as before */
+@media (min-width: 900px) { .proj .hero .grid { grid-template-columns: auto 1fr; } .proj .hero .lede { max-width: none; } }
