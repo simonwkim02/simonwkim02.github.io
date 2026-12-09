@@ -166,7 +166,7 @@
   <div class="when">Next</div>
   <div>
     <h3>What comes next</h3>
-    <p>The preprint went on arXiv in November 2026 as arXiv:2611.36143. Its lesson is that, in this task, a pretrained VLA relied on <b>a sense it was never trained on</b> only after I measured whether it used that sense, <b>removed the joint-angle shortcut</b> and pre-trained its sensor encoder.</p>
+    <p>The preprint went on arXiv in November 2026 as arXiv:2611.36143. Its lesson is that, in this task, a pretrained VLA under standard fine-tuning ignored <b>a sense it was never trained on</b>. Instead, <b>removing the joint angles from the prompt</b>, pre-training and freezing the sensor encoder and adding more varied demonstrations made the VPLA policy rely on the ToF input.</p>
     <p class="btns"><a class="btn" href="https://arxiv.org/abs/2611.36143">arXiv</a></p>
   </div>
 </article>

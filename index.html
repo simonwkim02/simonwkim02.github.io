@@ -36,7 +36,7 @@
   <p class="icons">
     <a href="https://www.linkedin.com/in/simonwjkim" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="6.9" r="1.6" fill="#fff"/><path d="M11 10h2.5v1.3c.5-.9 1.6-1.5 2.9-1.5 2.1 0 3.1 1.3 3.1 3.6V18h-2.6v-4.2c0-1.1-.4-1.8-1.4-1.8s-1.9.8-1.9 2V18H11z" fill="#fff"/></svg></a>
   </p>
-  <p class="side-cv"><a class="pill" href="files/Simon_Kim_CV_v8.pdf">CV (PDF)</a></p>
+  <p class="side-cv"><a class="pill" href="files/Simon_Kim_CV_v9.pdf">CV (PDF)</a></p>
 </aside>
 
 <main class="pf-main">
@@ -44,7 +44,7 @@
 <section class="pf-hero card" aria-labelledby="hero-title">
   <a class="hero-link" href="vpla/">
     <h2 id="hero-title">Grasping in the Dark with In-Hand Proximity <span aria-hidden="true">&rarr;</span></h2>
-    <p class="hero-result">In complete darkness, my policy with in-hand time-of-flight (ToF) proximity sensors grasped a hidden Pringles can at all 16 test positions. A camera-only policy, and one that simply took the same sensor readings as an extra input, grasped none.</p>
+    <p class="hero-result">In complete darkness, my policy with in-hand time-of-flight (ToF) proximity sensors grasped a hidden Pringles can at all 16 test positions. Two controls, a camera-only policy and a policy whose ToF readings were all marked invalid, never grasped it.</p>
     <figure class="f1" role="group" aria-label="The policy in complete darkness: the task, what it senses, and the VPLA model architecture">
       <div class="f1-p f1-ir">
         <p class="f1-h">The task: grasp a Pringles can hidden in a dark, curtained shelf</p>
@@ -71,7 +71,7 @@
       </div>
       <div class="f1-p f1-arch">
         <div class="f1-pair">
-          <img class="f1-svg" src="media/vpla/fig1-arch-v37.svg" width="2501" height="1368" alt="Diagram of the VPLA model, from Fig. 1 of the paper. The camera images, which show nothing in the dark, go through the SigLIP image encoder into pi0.5, a pretrained VLA model. The ToF distance grids go through a pre-trained, frozen ToF encoder into a new ToF expert. The two share attention and output the robot's actions, and the joint angles are removed from the input.">
+          <img class="f1-svg" src="media/vpla/fig1-arch-v37.svg" width="2501" height="1368" alt="Diagram of the VPLA model. The camera images, which show nothing in the dark, go through the SigLIP image encoder into pi0.5, a pretrained VLA model. The ToF distance grids go through a pre-trained, frozen ToF encoder into a new ToF expert. The two share attention and output the robot's actions, and the joint angles are removed from the input.">
           <div class="f1-task">
             <p class="f1-task-h">Task <span>Lit for illustration</span></p>
             <div class="f1-steps">
@@ -93,7 +93,7 @@
   <p class="red">Applying to PhD programs for Fall 2027</p>
   <p class="pills">
     <a class="pill" href="mailto:simonkim02@kaist.ac.kr">Email</a>
-    <a class="pill" href="files/Simon_Kim_CV_v8.pdf">CV</a>
+    <a class="pill" href="files/Simon_Kim_CV_v9.pdf">CV</a>
     <a class="pill" href="https://www.linkedin.com/in/simonwjkim">LinkedIn</a>
   </p>
 </section>
@@ -114,11 +114,11 @@
 
   <article class="system">
     <h3>A pipetting robot you can communicate with in natural language</h3>
-    <p>I built a <b>three-axis gantry with a motorized pipette</b>, controlled with G-code and grbl firmware, and connected it to a local vision-language model (VLM), Qwen3-VL-8B. The operator types one plain-English sentence, and the model <b>turns it into a pipetting plan of tube names and volumes</b>. The robot then runs the plan only after rule-based safety checks and the operator&rsquo;s approval.</p>
+    <p>I built a <b>three-axis gantry with a motorized pipette</b>, controlled with G-code and grbl firmware, and connected it to a local vision-language model (VLM), Qwen3-VL-8B. The operator types a request in plain English, and the model <b>turns it into a pipetting plan of tube names and volumes</b>. The robot then runs the plan only after rule-based safety checks and the operator&rsquo;s approval.</p>
     <p class="btns"><a class="btn" href="pipette/">Project page</a></p>
     <div class="cards">
-      <figure class="card mcard" style="--ar:1.778"><video autoplay controls muted loop playsinline preload="metadata" poster="media/pipette/demo-12step-v26.jpg" width="1280" height="720" aria-label="The gantry carries the pipette between five labelled tubes, aspirating, dispensing and mixing; at step 7 it ejects the used tip and picks a fresh one from the yellow tip rack."><source src="media/pipette/demo-12step-v26.mp4" type="video/mp4"></video><figcaption><b>Live demo: one sentence, 12 steps</b> An edit of three runs on the robot, including the tip change at step 7; badges mark each step and its playback speed.</figcaption></figure>
-      <figure class="card tcard" style="--ar:.75"><div class="plan" role="img" aria-label="The 12-step plan the model wrote from one typed sentence; the number in the top-left corner of the video is the step being run."><p class="plan-h">Plan from the model, 12 steps</p><ol class="plan-steps"><li>move to WASTE</li><li>move to LYSATE</li><li>move to BUFFER</li><li>aspirate 100 &micro;L, BUFFER</li><li>dispense 100 &micro;L, SAMPLE</li><li>mix SAMPLE, 3 &times; 150 &micro;L</li><li class="hl">change tip</li><li>aspirate 50 &micro;L, SAMPLE</li><li>dispense 50 &micro;L, LYSIS</li><li>aspirate 80 &micro;L, LYSIS</li><li>dispense 80 &micro;L, LYSATE</li><li>move to SAMPLE</li></ol><p class="plan-note">The number in the video&rsquo;s top-left corner is the step being run.</p></div></figure>
+      <figure class="card mcard" style="--ar:1.778"><video autoplay controls muted loop playsinline preload="metadata" poster="media/pipette/demo-12step-v26.jpg" width="1280" height="720" aria-label="The gantry carries the pipette between five labelled tubes, aspirating, dispensing and mixing; at step 7 it ejects the used tip and picks a fresh one from the yellow tip rack."><source src="media/pipette/demo-12step-v26.mp4" type="video/mp4"></video><figcaption><b>Live demo: one typed request, 12 steps</b> An edit of three runs on the robot, including the tip change at step 7; badges mark each step and its playback speed.</figcaption></figure>
+      <figure class="card tcard" style="--ar:.75"><div class="plan" role="img" aria-label="The 12-step plan the model wrote from one typed request; the number in the top-left corner of the video is the step being run."><p class="plan-h">Plan from the model, 12 steps</p><ol class="plan-steps"><li>move to WASTE</li><li>move to LYSATE</li><li>move to BUFFER</li><li>aspirate 100 &micro;L, BUFFER</li><li>dispense 100 &micro;L, SAMPLE</li><li>mix SAMPLE, 3 &times; 150 &micro;L</li><li class="hl">change tip</li><li>aspirate 50 &micro;L, SAMPLE</li><li>dispense 50 &micro;L, LYSIS</li><li>aspirate 80 &micro;L, LYSIS</li><li>dispense 80 &micro;L, LYSATE</li><li>move to SAMPLE</li></ol><p class="plan-note">The number in the video&rsquo;s top-left corner is the step being run.</p></div></figure>
     </div>
   </article>
 </section>
@@ -159,7 +159,7 @@
   </article>
   <article class="card pub pub-strip">
     <a class="thumb" href="https://drive.google.com/file/d/1rZG7y4COdKQZkh20rZgphWdGvb0q5Zcz/view"><img src="media/posters/poster044-strip-v17.jpg" width="1950" height="360" loading="lazy" alt="Main figure of poster #044: four photos of the robot hand running on its own as it approaches a chopstick standing in a socket, closes on it, lifts it and places it in a white container."></a>
-    <p class="steps" aria-hidden="true"><span>1 Approach</span><span>2 Close</span><span>3 Lift</span><span>4 Place</span></p>
+    <p class="steps" aria-hidden="true"><span>1 Approach</span><span>2 Grasp</span><span>3 Lift</span><span>4 Release</span></p>
     <div>
       <h3>Vision&ndash;Proximity&ndash;Language&ndash;Action (VPLA): Can In-Hand Proximity Sensing Help a VLA Policy Grasp a Chopstick?</h3>
       <p class="authors"><b>S. W.-J. Kim</b> and H.-S. Park</p>
@@ -174,7 +174,7 @@
   <ul class="card exp">
     <li><b>Vivat Robotics</b> (Daejeon, Korea), research intern, 2026&ndash;present: at this spin-off of Prof. Hyung-Soon Park&rsquo;s KAIST lab, ran all teleoperation and robot trials of the VPLA paper on the company&rsquo;s Fairino FR10 arm.</li>
     <li><b>ScanUV</b> (Spokane, WA), mechanical engineer, 2020&ndash;2023: led prototypes of medical UV-C disinfection devices with time-of-flight sensors.</li>
-    <li><b>EOTRON LLC</b> (Riverside, CA), mechanical engineer, 2018&ndash;2020: cooling for high-power defense lasers, raising output power by 8%.</li>
+    <li><b>EOTRON LLC</b> (Riverside, CA), part-time mechanical engineer, 2018&ndash;2020: cooling for high-power defense lasers, raising output power by 8%.</li>
   </ul>
 </section>
 
